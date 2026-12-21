@@ -9,16 +9,27 @@
  let currentURL=null, pendingURL=null, request=0, dragDepth=0;
  function tell(text,error=false){message.textContent=text;message.classList.toggle("error",error);}
  function cancelPending(){request++;if(pendingURL){URL.revokeObjectURL(pendingURL);pendingURL=null;}}
- function loadPhoto(file){
+ async function loadPhoto(file){
   if(!file)return;
   cancelPending();
-  if(!/\.(jpe?g|png|webp)$/i.test(file.name)){
-   tell("Unsupported file. Use a JPG, PNG or WebP. Sony ARW files need to be exported first.",true);return;
+  if(!/\.(jpe?g|png|webp|arw)$/i.test(file.name)){
+   tell("Unsupported file. Use a JPG, PNG, WebP or Sony ARW.",true);return;
   }
-  const token=request;
-  let url;try{url=URL.createObjectURL(file);}catch{tell("Could not open this file.",true);return;}
+  const token=request,raw=/\.arw$/i.test(file.name);
+  tell(raw?"Extracting embedded RAW preview…":"Opening "+file.name+"…");
+  let candidates;
+  try {
+   candidates=raw?ARWPreview.extract(await file.arrayBuffer()).map(x=>x.blob):[file];
+  } catch(e) {
+   if(token===request)tell(raw?(e.message||"Could not extract an ARW preview."):"Could not open this file.",true);
+   return;
+  }
+  if(token!==request)return;
+  function tryCandidate(index){
+  if(token!==request)return;
+  if(index>=candidates.length){tell(raw?"No embedded ARW preview could be decoded.":"This image could not be decoded. Try a valid JPG, PNG or WebP.",true);return;}
+  let url;try{url=URL.createObjectURL(candidates[index]);}catch{tell("Could not open this file.",true);return;}
   pendingURL=url;const img=new Image();
-  tell("Opening "+file.name+"…");
   img.onload=()=>{
    if(token!==request)return;
    if(!img.naturalWidth||!img.naturalHeight){fail();return;}
@@ -27,10 +38,12 @@
    preview.src=url;preview.hidden=false;prompt.hidden=true;
    clear.disabled=false;name.textContent=file.name;name.title=file.name;
    dimensions.textContent=img.naturalWidth.toLocaleString()+" × "+img.naturalHeight.toLocaleString()+" px";
-   tell("Photo loaded. Original file unchanged.");
+   tell(raw?"ARW embedded JPEG preview loaded. Original RAW unchanged.":"Photo loaded. Original file unchanged.");
   };
-  function fail(){if(token!==request)return;URL.revokeObjectURL(url);pendingURL=null;tell("This image could not be decoded. Try a valid JPG, PNG or WebP.",true);}
+  function fail(){if(token!==request)return;URL.revokeObjectURL(url);pendingURL=null;tryCandidate(index+1);}
   img.onerror=fail;img.src=url;
+  }
+  tryCandidate(0);
  }
  function reset(){
   cancelPending();
