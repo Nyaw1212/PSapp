@@ -12,6 +12,9 @@ A lightweight Adobe Photoshop UXP plugin prototype for browsing color presets in
 ## Phase 1
 This initial repository contains a working UXP **UI scaffold**. Preset cards are placeholders: it does not yet parse LUT files or apply edits in Photoshop. Those capabilities are planned for subsequent phases.
 
+## Browser photo prototype
+Open `index.html` in Edge or Chrome. Click **Open photo**, or drag a single JPG, PNG or WebP onto the preview area. The image is read locally and never sent to a server. Use **Remove** to clear it. Sony ARW is not supported yet; export a JPEG first. Preset cards still show illustrative placeholders and do not modify the image. This feature targets standard desktop browsers; Photoshop UXP integration is planned separately.
+
 ## Getting started
 1. Install the Adobe UXP Developer Tool and Photoshop.
 2. Clone this repository.
@@ -22,6 +25,7 @@ This initial repository contains a working UXP **UI scaffold**. Preset cards are
 - [x] Plugin manifest and starter UI
 - [x] Searchable and categorized preset cards
 - [x] Intensity slider UI
+- [x] Local photo picker, drag-and-drop, and image preview (browser)
 - [ ] CUBE parser, color interpolation, and file import
 - [ ] Generate real document thumbnails
 - [ ] Apply a Color Lookup adjustment layer via Photoshop API
