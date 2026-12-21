@@ -6,14 +6,15 @@
 <header class="topbar"><h1>PSapp <small>Photo workspace</small></h1><div class="photo-actions"><button id="loadPhoto" class="primary">Open photo</button><button id="clearPhoto" disabled>Remove</button><input id="photoFile" type="file" accept="image/jpeg,image/png,image/webp,.arw" hidden></div></header>
 <div class="workspace">
 <section class="editor" aria-label="Photo preview">
-<div id="photoStage" class="photo-stage"><div id="photoPrompt" class="photo-prompt"><span class="photo-symbol" aria-hidden="true">▧</span><strong>Open a photograph</strong><span>Drag and drop a JPG, PNG, WebP or Sony ARW here.</span><button id="choosePhoto">Browse files</button></div><img id="photoPreview" alt="Selected photograph" hidden></div>
+<div id="photoStage" class="photo-stage"><div id="photoPrompt" class="photo-prompt"><span class="photo-symbol" aria-hidden="true">▧</span><strong>Open a photograph</strong><span>Drag and drop a JPG, PNG, WebP or Sony ARW here.</span><button id="choosePhoto">Browse files</button></div><img id="photoPreview" alt="Selected photograph" hidden><canvas id="gradePreview" aria-label="Color graded photograph" hidden></canvas></div>
 <div class="photo-info"><span id="photoName">No photograph loaded</span><span id="photoDimensions"></span></div><p id="photoMessage" role="status" aria-live="polite">Photos stay on this device.</p>
 </section>
 <aside class="preset-panel" aria-label="Preset browser">
+<div class="import-row"><button id="importLUT" class="primary">Import CUBE presets</button><input type="file" id="lutFiles" accept=".cube" multiple hidden></div><p id="importStatus" role="status"></p>
 <input id="search" type="search" placeholder="Search looks..." aria-label="Search presets">
-<nav class="categories" aria-label="Preset categories"><button class="category selected" data-category="All">All</button><button class="category" data-category="Film">Film</button><button class="category" data-category="Landscape">Landscape</button><button class="category" data-category="B&W">B&W</button></nav>
-<div class="section"><strong>Preset library</strong><span id="count"></span></div><p class="preset-note">Illustrative cards · grading engine not connected</p>
+<nav class="categories" aria-label="Preset categories"><button class="category selected" data-category="All">All</button><button class="category" data-category="Film">Film</button><button class="category" data-category="Landscape">Landscape</button><button class="category" data-category="B&W">B&W</button><button class="category" data-category="Imported">Imported</button></nav>
+<div class="section"><strong>Preset library</strong><span id="count"></span></div><p class="preset-note">Thumbnails show each preset at 100% strength.</p>
 <section id="presets" class="presets" aria-label="Available looks"></section>
-<div class="footer"><div class="section"><label for="amount">Intensity</label><output id="value">80%</output></div><input id="amount" type="range" min="0" max="100" value="80"><div class="buttons"><button id="reset">Reset</button><button id="apply" class="primary" disabled>Apply (coming soon)</button></div><p id="status" role="status">UI prototype. No document changes are made.</p></div>
-</aside></div></main><script src="main.js"></script><script src="arw.js"></script><script src="photo.js"></script>
+<div class="footer"><div class="section"><label for="amount">Intensity</label><output id="value">100%</output></div><input id="amount" type="range" min="0" max="100" value="100"><div class="buttons"><button id="reset">Reset</button><button id="compare" class="primary" disabled aria-pressed="false">Show before</button></div><p id="status" role="status">Open a photo to preview presets.</p></div>
+</aside></div></main><script src="lut.js"></script><script src="main.js"></script><script src="arw.js"></script><script src="photo.js"></script>
 </body></html>
