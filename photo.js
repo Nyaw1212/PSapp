@@ -39,6 +39,7 @@
    clear.disabled=false;name.textContent=file.name;name.title=file.name;
    dimensions.textContent=img.naturalWidth.toLocaleString()+" × "+img.naturalHeight.toLocaleString()+" px";
    tell(raw?"ARW embedded JPEG preview loaded. Original RAW unchanged.":"Photo loaded. Original file unchanged.");
+   document.dispatchEvent(new CustomEvent("psapp:photo-loaded",{detail:{image:img}}));
   };
   function fail(){if(token!==request)return;URL.revokeObjectURL(url);pendingURL=null;tryCandidate(index+1);}
   img.onerror=fail;img.src=url;
@@ -51,6 +52,7 @@
   if(currentURL){URL.revokeObjectURL(currentURL);currentURL=null;}
   picker.value="";clear.disabled=true;name.textContent="No photograph loaded";name.removeAttribute("title");dimensions.textContent="";
   tell("Photos stay on this device.");
+  document.dispatchEvent(new CustomEvent("psapp:photo-cleared"));
  }
  open.addEventListener("click",()=>picker.click());
  choose.addEventListener("click",()=>picker.click());
