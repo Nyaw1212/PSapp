@@ -3,11 +3,17 @@
 <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><link rel="stylesheet" href="styles.css"><title>PSapp Presets</title></head>
 <body>
 <main class="app">
-<header><div><span class="eyebrow">PHOTO WORKSPACE</span><h1>PSapp <small>Presets</small></h1></div><span class="version">v0.1</span></header>
+<header class="topbar"><h1>PSapp <small>Photo workspace</small></h1><div class="photo-actions"><button id="loadPhoto" class="primary">Open photo</button><button id="clearPhoto" disabled>Remove</button><input id="photoFile" type="file" accept="image/jpeg,image/png,image/webp" hidden></div></header>
+<div class="workspace">
+<section class="editor" aria-label="Photo preview">
+<div id="photoStage" class="photo-stage"><div id="photoPrompt" class="photo-prompt"><span class="photo-symbol" aria-hidden="true">▧</span><strong>Open a photograph</strong><span>Drag and drop a JPG, PNG or WebP here.</span><button id="choosePhoto">Browse files</button></div><img id="photoPreview" alt="Selected photograph" hidden></div>
+<div class="photo-info"><span id="photoName">No photograph loaded</span><span id="photoDimensions"></span></div><p id="photoMessage" role="status" aria-live="polite">Photos stay on this device.</p>
+</section>
+<aside class="preset-panel" aria-label="Preset browser">
 <input id="search" type="search" placeholder="Search looks..." aria-label="Search presets">
 <nav class="categories" aria-label="Preset categories"><button class="category selected" data-category="All">All</button><button class="category" data-category="Film">Film</button><button class="category" data-category="Landscape">Landscape</button><button class="category" data-category="B&W">B&W</button></nav>
-<div class="section"><strong>Preset library</strong><span id="count"></span></div>
+<div class="section"><strong>Preset library</strong><span id="count"></span></div><p class="preset-note">Illustrative cards · grading engine not connected</p>
 <section id="presets" class="presets" aria-label="Available looks"></section>
 <div class="footer"><div class="section"><label for="amount">Intensity</label><output id="value">80%</output></div><input id="amount" type="range" min="0" max="100" value="80"><div class="buttons"><button id="reset">Reset</button><button id="apply" class="primary" disabled>Apply (coming soon)</button></div><p id="status" role="status">UI prototype. No document changes are made.</p></div>
-</main><script src="main.js"></script>
+</aside></div></main><script src="main.js"></script><script src="photo.js"></script>
 </body></html>
