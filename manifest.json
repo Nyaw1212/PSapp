@@ -1,0 +1,30 @@
+{
+  "manifestVersion": 5,
+  "id": "com.nyaw1212.psapp",
+  "name": "PSapp Presets",
+  "version": "0.1.0",
+  "main": "index.html",
+  "host": [
+    {
+      "app": "PS",
+      "minVersion": "25.0"
+    }
+  ],
+  "entrypoints": [
+    {
+      "type": "panel",
+      "id": "psappPanel",
+      "label": {
+        "default": "PSapp Presets"
+      },
+      "minimumSize": {
+        "width": 280,
+        "height": 380
+      },
+      "preferredDockedSize": {
+        "width": 340,
+        "height": 600
+      }
+    }
+  ]
+}
